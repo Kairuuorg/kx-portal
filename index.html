@@ -1,0 +1,766 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kairuu Empresas · Lo que tu empresa sabe, siempre a la mano</title>
+<meta name="description" content="Kairuu le da a cada persona de tu empresa un copiloto que responde con lo que sabe su área y toda la empresa, en palabras sencillas, con la fuente y sin enseñar lo que no le toca.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Kairuu Empresas"><meta property="og:description" content="Lo que tu empresa sabe, siempre a la mano."><meta property="og:type" content="website">
+<meta name="theme-color" content="#f3f5fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 470 496'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%230a3cff'/%3E%3Cstop offset='.5' stop-color='%230646ff'/%3E%3Cstop offset='1' stop-color='%230030c8'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='.5' x2='1' y2='.5'%3E%3Cstop offset='0' stop-color='%2300a2ff'/%3E%3Cstop offset='.55' stop-color='%230a55ff'/%3E%3Cstop offset='1' stop-color='%230a3cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='86' height='496' rx='18' fill='url(%23a)'/%3E%3Cpath fill='url(%23b)' d='M118 224 C210 188 288 118 352 18 Q364 0 384 0 L448 0 Q464 2 454 16 C380 122 262 236 126 242 Q102 240 118 224 Z'/%3E%3Cpath fill='url(%23b)' d='M118 272 Q102 256 126 254 C262 260 380 374 454 480 Q464 494 448 496 L384 496 Q364 496 352 478 C288 378 210 308 118 272 Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap">
+<style>
+/* ===== Landing v3 · motor de partículas en WebGL (24 dic 2026) =====
+   Mismo contenido y misma historia en 5 pasos que la v2, con el lenguaje Margen azul. La escena (fuente/escena.js) dibuja
+   la K del logo con sus degradados oficiales: se acuesta como libro abierto y sus partículas forman los cerebros.
+   El fondo pasa al azul de la marca solo en «Pruébalo»: el script mueve las variables --bgc, --fg, --fg2, --ac, --edge y las del logo. */
+:root{color-scheme:light;--bg:#F3F5FA;--card:#fff;--ink:#0B1230;--mu:#4A5570;--dim:#7A849C;--line:#D5DBE8;--br:#0A3CFF;--cy:#00a2ff;--gold:#7a5400;
+ --bgc:#F3F5FA;--scrim:243,245,250;--fg:#0B1230;--fg2:#4A5570;--ac:#0A3CFF;--edge:#0A3CFF;--rail:#C9D2E6;--hl:#D5DBE8;--b1bg:#0A3CFF;--b1fg:#fff;
+ --ka1:#0A3CFF;--ka2:#0646FF;--ka3:#0030C8;--kb1:#00A2FF;--kb2:#0A55FF;--kb3:#0A3CFF}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:var(--bgc)}
+body{margin:0;background:var(--bgc);color:var(--fg);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--cy);outline-offset:3px;border-radius:8px}
+.q{margin:0;font:700 15px Quicksand,Inter,sans-serif;color:var(--ac)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+#gl{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;display:block;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+section{padding-block:clamp(72px,10vw,120px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:980px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s,background .2s;white-space:nowrap}
+.btn:hover{transform:scale(1.03)}.b1{background:var(--b1bg);color:var(--b1fg)}.b2{background:#fff;color:var(--br);border:1px solid var(--br)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:rgba(var(--scrim),.84);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--hl)}
+header nav{height:60px;display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:2px;font:700 22px Quicksand,Inter,sans-serif;text-decoration:none;color:var(--fg)}
+.logo small{display:inline-block;margin-left:.5em;padding:.12em 0 .12em .45em;border-left:3px solid var(--edge);font:700 .68em/1 Quicksand,Inter,sans-serif;color:var(--fg)}
+header .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:15px}header .links a{text-decoration:none;color:var(--fg2)}header .links a:hover{color:var(--fg)}
+header .btn{min-height:38px;padding:0 16px;font-size:14px}header .links a.btn{color:var(--b1fg)}
+@media (max-width:900px){header .links a:not(.btn){display:none}}
+@media (max-width:400px){header nav{gap:12px}header .btn{font-size:13.5px;padding-inline:13px}}
+</style>
+<header><div class="wrap"><nav aria-label="Principal">
+ <a class="logo" href="#inicio" data-ir="inicio" aria-label="Kairuu Empresas, inicio"><svg viewBox="0 0 470 496" style="height:22px" aria-hidden="true"><defs><linearGradient id="kxa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ka1)"/><stop offset=".5" style="stop-color:var(--ka2)"/><stop offset="1" style="stop-color:var(--ka3)"/></linearGradient><linearGradient id="kxb" x1="0" y1=".5" x2="1" y2=".5"><stop offset="0" style="stop-color:var(--kb1)"/><stop offset=".55" style="stop-color:var(--kb2)"/><stop offset="1" style="stop-color:var(--kb3)"/></linearGradient></defs><rect width="86" height="496" rx="18" fill="url(#kxa)"/><path fill="url(#kxb)" d="M118 224 C210 188 288 118 352 18 Q364 0 384 0 L448 0 Q464 2 454 16 C380 122 262 236 126 242 Q102 240 118 224 Z"/><path fill="url(#kxb)" d="M118 272 Q102 256 126 254 C262 260 380 374 454 480 Q464 494 448 496 L384 496 Q364 496 352 478 C288 378 210 308 118 272 Z"/></svg>airuu<small>Empresas</small></a>
+ <div class="links"><a href="#b1" data-ir="b1">Cómo funciona</a><a href="#prueba" data-ir="prueba">Pruébalo</a><a class="btn b1" href="#piloto" data-ir="piloto">Solicitar un piloto</a></div>
+</nav></div></header>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main>
+<style>
+/* La escena queda fija mientras dura la historia; encima van frases grandes, sin interfaz.
+   Computadora: la escena vive en la mitad derecha (#sc) y el texto va a la izquierda.
+   Celular: la escena ocupa la parte de arriba y el texto sube desde abajo sobre un degradado. */
+.historia{position:relative;padding:0}
+.esc{position:sticky;top:60px;height:calc(100vh - 60px);height:calc(100svh - 60px);pointer-events:none}
+#sc{position:absolute;left:50%;right:28px;top:104px;bottom:56px}
+#hlabels{position:fixed;inset:0;pointer-events:none;z-index:2}
+.hl{position:absolute;left:0;top:0;text-align:center;white-space:nowrap;transition:opacity .4s;opacity:0}.hl b{display:block;font:600 14px Inter,sans-serif;color:var(--fg)}.hl span{display:block;font:600 11px Quicksand,Inter,sans-serif;color:var(--fg2);letter-spacing:.03em}
+.beats{position:relative;margin-top:calc(-100vh + 60px);margin-top:calc(-100svh + 60px);pointer-events:none}
+.beat{min-height:calc(100vh - 60px);min-height:calc(100svh - 60px);display:flex;align-items:center;scroll-margin-top:60px;padding:0}
+.beat>.wrap{width:100%}
+.bt{max-width:min(520px,40vw);pointer-events:auto}.b0 .bt{max-width:min(540px,41vw)}
+.b0 h1,.beat h2,.pr-tit h2,.sh h2{text-wrap:balance}
+.eyebrow{display:inline-block;border-left:3px solid #c99a1e;padding:2px 0 2px 10px;font:500 15px Inter,sans-serif;color:var(--fg2)}
+.b0 h1{font:800 clamp(46px,5.2vw,78px)/1.02 Inter,sans-serif;letter-spacing:-2.4px;margin:18px 0 20px -32px;padding-left:24px;border-left:8px solid var(--edge)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--fg2);max-width:31em;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.beat h2{font:800 clamp(38px,4.3vw,64px)/1.04 Inter,sans-serif;letter-spacing:-2px;margin:16px 0 18px -30px;padding-left:24px;border-left:6px solid var(--edge)}
+.beat .bt>p:not(.paso):not(.lead){font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--fg2);margin:0}
+.paso{display:flex;align-items:center;gap:10px;margin:0;font:600 15px Inter,sans-serif;color:var(--ac)}
+.paso b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ac);font:700 14px Quicksand,Inter,sans-serif}
+.sig{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font:600 17px Inter,sans-serif;color:var(--ac);text-decoration:none}.sig:hover{text-decoration:underline;text-underline-offset:4px}
+.ruta{position:absolute;top:26px;left:50%;right:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ruta ol{display:flex;gap:6px;list-style:none;margin:0;padding:0;pointer-events:auto}
+.ruta button{width:44px;height:26px;padding:0;border:0;background:none;display:grid;place-items:center;border-radius:6px}
+.ruta i{display:block;width:100%;height:4px;border-radius:2px;background:var(--rail);transition:height .35s}
+.ruta button.visto i{background:var(--ac);opacity:.5}.ruta button[aria-current=step] i{background:var(--ac);height:6px;opacity:1}
+.ruta-t{margin:0;font:500 14px Inter,sans-serif;color:var(--fg2);text-align:center}.ruta-t b{font:700 14px Quicksand,Inter,sans-serif;color:var(--ac);margin-right:8px}
+.pausa{position:absolute;right:max(18px,env(safe-area-inset-right,0px));top:22px;z-index:3;pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--hl);background:rgba(var(--scrim),.6);color:var(--fg);display:grid;place-items:center}
+.pausa svg{width:14px;height:14px}
+.sin-gl #sc{background:no-repeat center/auto 62% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 470 496'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%230a3cff'/%3E%3Cstop offset='.5' stop-color='%230646ff'/%3E%3Cstop offset='1' stop-color='%230030c8'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='.5' x2='1' y2='.5'%3E%3Cstop offset='0' stop-color='%2300a2ff'/%3E%3Cstop offset='.55' stop-color='%230a55ff'/%3E%3Cstop offset='1' stop-color='%230a3cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='86' height='496' rx='18' fill='url(%23a)'/%3E%3Cpath fill='url(%23b)' d='M118 224 C210 188 288 118 352 18 Q364 0 384 0 L448 0 Q464 2 454 16 C380 122 262 236 126 242 Q102 240 118 224 Z'/%3E%3Cpath fill='url(%23b)' d='M118 272 Q102 256 126 254 C262 260 380 374 454 480 Q464 494 448 496 L384 496 Q364 496 352 478 C288 378 210 308 118 272 Z'/%3E%3C/svg%3E")}
+.sin-gl #hlabels,.sin-gl .pausa,.sin-gl [data-pausa]{display:none}
+@media (min-width:901px) and (max-width:1250px){.b0 h1{margin-left:-20px;padding-left:14px;border-left-width:6px}.beat h2{margin-left:-18px;padding-left:13px;border-left-width:5px}}
+@media (max-width:900px){
+ #sc{left:10px;right:10px;top:54px;bottom:auto;height:calc(52% - 54px)}
+ .beat{align-items:flex-end}
+ .bt,.b0 .bt{max-width:none;margin-inline:calc(-1 * max(22px,env(safe-area-inset-left,0px)));padding:84px max(22px,env(safe-area-inset-left,0px)) 30px;background:linear-gradient(to top,rgba(var(--scrim),.98) 0%,rgba(var(--scrim),.95) 64%,rgba(var(--scrim),0) 100%)}
+ .b0 h1{font-size:clamp(34px,9.6vw,46px);letter-spacing:-1.5px;margin:14px 0 14px -14px;padding-left:12px;border-left-width:5px}
+ .b0 .lead{font-size:16.5px;margin-bottom:20px}
+ .beat h2{font-size:clamp(30px,8.4vw,40px);letter-spacing:-1.2px;margin:12px 0 12px -12px;padding-left:10px;border-left-width:4px}
+ .beat .bt>p:not(.paso):not(.lead){font-size:16.5px}
+ .ruta{left:0;right:0;top:12px}.ruta button{width:38px}.ruta-t{font-size:13px}
+ .pausa{top:8px;width:40px;height:40px}
+ .hl span{display:none}.hl b{font-size:13px}
+}
+@media (max-width:900px) and (max-height:800px){#sc{height:calc(44% - 54px)}}
+</style>
+<section class="historia" id="historia" aria-label="Cómo funciona Kairuu, en 5 pasos">
+ <div class="esc">
+  <div id="sc" aria-hidden="true"></div>
+  <nav class="ruta" aria-label="Pasos"><ol>
+   <li><button type="button" data-ir="b1" aria-label="Paso 1 de 5: el problema"><i></i></button></li>
+   <li><button type="button" data-ir="b2" aria-label="Paso 2 de 5: lo que se queda"><i></i></button></li>
+   <li><button type="button" data-ir="b3" aria-label="Paso 3 de 5: pregunta"><i></i></button></li>
+   <li><button type="button" data-ir="b4" aria-label="Paso 4 de 5: lo esencial"><i></i></button></li>
+   <li><button type="button" data-ir="b5" aria-label="Paso 5 de 5: anticipa"><i></i></button></li>
+  </ol><p class="ruta-t" id="rutat">Cómo funciona, en 5 pasos</p></nav>
+  <button type="button" class="pausa" data-pausa aria-pressed="false" aria-label="Pausar animación"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.4" height="12" rx="1" fill="currentColor"/><rect x="8.6" y="1" width="3.4" height="12" rx="1" fill="currentColor"/></svg></button>
+ </div>
+ <div id="hlabels" aria-hidden="true"></div>
+ <div class="beats">
+  <div class="beat b0" id="inicio" data-paso="0"><div class="wrap"><div class="bt">
+   <span class="eyebrow">Para pequeñas y medianas empresas</span>
+   <h1>Lo que tu empresa sabe, siempre a la mano</h1>
+   <p class="lead">Kairuu le da a cada persona un copiloto que responde con lo que sabe su área y toda la empresa. Con la fuente a la vista y sin enseñar lo que no le toca.</p>
+   <div class="cta"><a class="btn b1" href="#b1" data-ir="b1">Mira cómo funciona</a><a class="btn b2" href="#piloto" data-ir="piloto">Solicitar un piloto</a></div>
+  </div></div></div>
+  <section class="beat" id="b1" data-paso="1" aria-labelledby="hb1"><div class="wrap"><div class="bt">
+   <p class="paso"><b>1</b>El problema</p>
+   <h2 id="hb1">Lo que sabe una persona se va con ella</h2>
+   <p>Años de criterio viven en la cabeza de quien más sabe. Cuando cambia de puesto o se va, el equipo empieza de cero.</p>
+  </div></div></section>
+  <section class="beat" id="b2" data-paso="2" aria-labelledby="hb2"><div class="wrap"><div class="bt">
+   <p class="paso"><b>2</b>Con Kairuu</p>
+   <h2 id="hb2">Lo que enseña, se queda</h2>
+   <p>Mientras trabaja, lo que explica se guarda en el cerebro de su área, con su nombre como fuente. Lo privado sigue siendo suyo: solo se guarda lo que aprueba.</p>
+  </div></div></section>
+  <section class="beat" id="b3" data-paso="3" aria-labelledby="hb3"><div class="wrap"><div class="bt">
+   <p class="paso"><b>3</b>Pregunta</p>
+   <h2 id="hb3">Cualquiera pregunta, y responde con la fuente</h2>
+   <p>En palabras sencillas y sin inventar. Si algo no está escrito, se lo pregunta a quien sabe, y su respuesta se queda para todos.</p>
+  </div></div></section>
+  <section class="beat" id="b4" data-paso="4" aria-labelledby="hb4"><div class="wrap"><div class="bt">
+   <p class="paso"><b>4</b>Lo esencial</p>
+   <h2 id="hb4">Lo de otra área se cuida</h2>
+   <p>Kairuu da lo esencial («sí se puede, este trimestre») sin cifras ni documentos de Finanzas. Cada área decide qué comparte.</p>
+  </div></div></section>
+  <section class="beat" id="b5" data-paso="5" aria-labelledby="hb5"><div class="wrap"><div class="bt">
+   <p class="paso"><b>5</b>Anticipa</p>
+   <h2 id="hb5">Ve venir los problemas, y un agente hace lo repetitivo</h2>
+   <p>Tu área te avisa antes de que algo se complique y el agente prepara el trabajo. Nada sale sin que una persona lo apruebe.</p>
+   <a class="sig" href="#prueba" data-ir="prueba">Pruébalo tú <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+  </div></div></section>
+ </div>
+</section>
+
+<style>
+/* Pruébalo: el fondo pasa al azul de la marca y el copiloto (nodo kai de la escena) vive en #pr-cer.
+   Al tocar una pregunta contesta con la voz de la marca: late con la voz y las palabras aparecen a su ritmo. */
+.prueba{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:clamp(56px,8vw,110px);scroll-margin-top:60px}
+.pr-grid{width:100%;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"tit cer" "qs res";column-gap:clamp(32px,6vw,88px);row-gap:8px;align-items:start}
+.pr-tit{grid-area:tit;align-self:end}.pr-qs{grid-area:qs}#pr-cer{grid-area:cer;height:min(44vh,420px)}.pr-r{grid-area:res}
+.pr-tit h2{font:800 clamp(36px,4vw,56px)/1.04 Inter,sans-serif;letter-spacing:-1.8px;margin:12px 0 14px -26px;padding-left:20px;border-left:6px solid var(--edge);color:var(--fg)}
+.pr-lead{font-size:18px;color:var(--fg2);margin:0 0 6px}
+.pr-qs{display:flex;flex-direction:column;gap:10px;padding-top:18px}
+.pr-qs [data-q]{position:relative;overflow:hidden;text-align:left;padding:15px 18px;min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.36);background:rgba(255,255,255,.07);font:600 16.5px/1.4 Inter,sans-serif;color:#F4F6FB;transition:background .2s,color .2s}
+.pr-qs [data-q]:hover{background:rgba(255,255,255,.14)}
+.pr-qs [data-q][aria-pressed=true]{background:#fff;color:var(--br);border-color:#fff}
+.pr-qs [data-q] i{position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:var(--br)}
+.pr-ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.op{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:none;color:#C9D7FF;font:600 14px Inter,sans-serif}
+.op:hover{border-color:#fff;color:#fff}.op svg{width:16px;height:16px}
+.pr-r{margin:0;text-align:center;max-width:540px;justify-self:center;min-height:200px}
+.pr-k{margin:0 0 10px;font:700 15px Quicksand,Inter,sans-serif;color:#CFE0FF}
+.pr-r.es .pr-k{color:#FFD27A}.pr-r.pe .pr-k{color:#D2C6FF}
+.pr-t{margin:0;font:600 clamp(22px,2.1vw,30px)/1.32 Inter,sans-serif;letter-spacing:-.5px;color:#F4F6FB;min-height:2.7em}
+.pr-t .ver{display:block;font-weight:800;font-size:1.35em;letter-spacing:-1px;line-height:1.1;margin-bottom:6px}
+.pr-t .w{transition:opacity .22s}.pr-t.lee .w{opacity:.18}.pr-t.lee .w.on{opacity:1}
+.pr-f{margin:16px 0 0;font-size:15px;color:#E4ECFF}.pr-f span{font:700 14px Quicksand,Inter,sans-serif;color:#9ADBFF;margin-right:10px}
+.pr-g{margin:8px auto 0;font-size:14.5px;color:#C9D7FF;max-width:34em}
+@media (max-width:900px){
+ .pr-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"tit" "cer" "res" "qs"}
+ .pr-tit h2{margin-left:-12px;padding-left:10px;border-left-width:4px}
+ #pr-cer{height:30vh;height:30svh;min-height:200px}
+ .pr-r{min-height:0}
+}
+</style>
+<section class="prueba" id="prueba" data-paso="6" aria-labelledby="tp"><div class="wrap pr-grid">
+ <div class="pr-tit">
+  <p class="q">Pruébalo</p>
+  <h2 id="tp">Pregúntale a una empresa</h2>
+  <p class="pr-lead">Una empresa de ejemplo, con sus áreas y sus reglas. Toca una pregunta: el copiloto te contesta en voz alta.</p>
+ </div>
+ <div id="pr-cer" aria-hidden="true"></div>
+ <figure class="pr-r" id="pr" aria-live="polite">
+  <figcaption class="pr-k" id="prk">Kai · tu copiloto</figcaption>
+  <blockquote class="pr-t" id="prt"></blockquote>
+  <p class="pr-f" id="prf"></p><p class="pr-g" id="prg"></p>
+ </figure>
+ <div class="pr-qs" role="group" aria-label="Preguntas de ejemplo">
+  <button type="button" data-q="fuente" aria-pressed="true">¿Cómo recibo una devolución sin ticket?<i></i></button>
+  <button type="button" data-q="esencial" aria-pressed="false">¿Podemos comprar un escáner nuevo?<i></i></button>
+  <button type="button" data-q="persona" aria-pressed="false">¿Cuántos días de crédito damos a un cliente nuevo?<i></i></button>
+  <div class="pr-ops">
+   <button type="button" class="op" id="voz" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="ond" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Con voz</span></button>
+   <button type="button" class="op" data-pausa aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.4" height="12" rx="1" fill="currentColor"/><rect x="8.6" y="1" width="3.4" height="12" rx="1" fill="currentColor"/></svg><span>Pausar animación</span></button>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.sh{max-width:760px;margin:0 0 48px}.sh h2{font:800 clamp(34px,4.2vw,54px)/1.05 Inter,sans-serif;letter-spacing:-1.6px;margin:12px 0 14px -26px;padding-left:20px;border-left:6px solid var(--br);color:var(--ink)}
+.cuid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.cuid li{border-top:1px solid var(--line);padding:24px 0}
+.cuid b{display:block;font:700 clamp(20px,1.8vw,24px)/1.25 Inter,sans-serif;letter-spacing:-.4px;color:var(--ink)}
+.cuid span{display:block;margin-top:6px;font-size:16.5px;color:var(--mu)}
+#cuidamos .q,.piloto .q{color:var(--br)}
+@media (max-width:900px){.sh h2{margin-left:-12px!important;padding-left:10px;border-left-width:4px}.cuid{grid-template-columns:1fr}}
+</style>
+<section id="cuidamos" data-paso="7" aria-labelledby="tc"><div class="wrap">
+ <div class="sh"><p class="q">Confianza</p><h2 id="tc">La inteligencia artificial prepara. Las personas deciden</h2></div>
+ <ul class="cuid">
+  <li><b>Cada área decide qué comparte</b><span>Nada, lo esencial o acceso con fecha de fin.</span></li>
+  <li><b>Nada sale sin aprobación</b><span>Los agentes preparan el trabajo; una persona decide.</span></li>
+  <li><b>Todo queda registrado</b><span>Quién preguntó, quién aprobó y cuándo.</span></li>
+  <li><b>Solo lee lo que ya usan</b><span>Carpetas, hojas y sistemas; cada fuente se pausa con un botón.</span></li>
+ </ul>
+</div></section>
+
+<style>
+.white{background:#fff;border-block:1px solid var(--line)}
+.piloto{padding-block:clamp(64px,9vw,120px);color:var(--ink)}.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,88px);align-items:start}
+.pinfo h2{font:800 clamp(34px,4.2vw,56px)/1.04 Inter,sans-serif;letter-spacing:-1.8px;margin:12px 0 16px -26px;padding-left:22px;border-left:4px solid var(--br)}
+.plead{color:var(--mu);font-size:18px;margin:0 0 30px;max-width:30em}
+.pasos{list-style:none;counter-reset:p;margin:0;padding:0}.pasos li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:2px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.pasos li:before{content:counter(p);grid-row:span 2;font:700 15px Quicksand,Inter,sans-serif;color:var(--br);padding-top:2px}.pasos b{font-size:16.5px}.pasos span{color:var(--mu);font-size:15px}
+.yatengo{margin:26px 0 0;font-size:15px;color:var(--mu)}.yatengo a{color:var(--br);font-weight:600;text-decoration:none}.yatengo a:hover{text-decoration:underline}
+.keybox{margin:20px 0 0;font-size:14.5px;color:var(--mu);border-left:4px solid var(--br);padding:4px 0 4px 16px}
+.pinfo .btn{margin-top:20px}.pinfo .b1{background:var(--br);color:#fff}
+.pf{max-width:none;margin:0;text-align:left;background:#fff;border:1px solid var(--line);border-left:4px solid var(--br);padding:26px 26px 22px;box-shadow:0 1px 2px rgba(16,30,80,.05),0 20px 48px rgba(16,30,80,.08)}
+.pf .r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pf label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin:0 0 14px}
+.pf label span{font-weight:400;color:var(--dim)}.pf input,.pf select,.pf textarea{display:block;width:100%;margin-top:6px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid #cfd8ee;border-radius:10px;padding:11px 12px;box-sizing:border-box}
+.pf textarea{min-height:96px;resize:vertical}.pf input:focus,.pf select:focus,.pf textarea:focus{outline:2px solid var(--br);outline-offset:1px;border-color:var(--br)}
+.pf .ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13.5px;color:var(--mu)}.pf .ok input{width:18px;height:18px;margin:2px 0 0;flex:none}
+.pf .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.pf .btn{width:100%;margin-top:6px;border:0;cursor:pointer;background:var(--br);color:#fff}.pf .btn[disabled]{opacity:.6;cursor:wait}
+.pf .tam{border:0;margin:0 0 14px;padding:0;min-width:0}.pf .tam legend{font-size:14px;font-weight:600;color:var(--ink);padding:0;margin-bottom:6px}.pf .tam legend span{font-weight:400;color:var(--dim)}
+.pf .pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pf .pills label{margin:0;font-weight:500;position:relative}
+.pf .pills input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.pf .pills span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;border:1px solid #cfd8ee;border-radius:980px;font-size:14.5px;color:var(--ink);cursor:pointer;text-align:center;transition:background .15s,border-color .15s,color .15s}
+.pf .pills span:hover{border-color:var(--br)}.pf .pills input:checked+span{background:var(--br);border-color:var(--br);color:#fff}
+.pf .pills input:focus-visible+span{outline:2px solid var(--br);outline-offset:2px}
+.pf .estado{min-height:22px;margin:12px 0 0;font-size:14.5px}.pf .estado.bien{color:#0f7a4f}.pf .estado.mal{color:#b3261e}.pf .cf-turnstile{margin:4px 0 10px}.pf .cf-turnstile iframe{max-width:100%}
+.pf details{font-size:13px;color:var(--dim);margin-top:12px}.pf details p{font-size:13px;margin:8px 0 0;max-width:none;text-align:left;color:var(--dim)}
+.rise{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}.rise.in{opacity:1;transform:none}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr}.pinfo h2{letter-spacing:-1.2px}}
+@media (max-width:560px){.pf{padding:20px 16px}.pf .r2{grid-template-columns:1fr;gap:0}.pf .pills{grid-template-columns:1fr 1fr}.pinfo h2{margin-left:-16px;padding-left:12px}}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none}}
+</style>
+<section class="white piloto" id="piloto" data-paso="7"><div class="wrap pgrid">
+ <div class="pinfo rise">
+  <p class="q">Piloto</p><h2>Prueba Kairuu con tu equipo</h2>
+  <p class="plead">Cuéntanos cómo trabaja tu empresa. Te damos una clave personal para la demo y el simulador, y medimos juntos cuánto tiempo le ahorra a tu equipo.</p>
+  <ol class="pasos"><li><b>Te escribimos</b><span>En menos de 2 días hábiles, al correo que nos dejes.</span></li><li><b>Platicamos 30 minutos</b><span>Para entender qué se pierde hoy cuando alguien se va o falta.</span></li><li><b>Pruebas con tu clave</b><span>La demo y el simulador, con una empresa de ejemplo.</span></li></ol>
+  <p class="yatengo">¿Ya tienes clave? <a href="demo/">Ver la demo</a> · <a href="simulador/">Entrar al simulador</a></p>
+  
+ </div>
+ <form class="pf" id="pf" data-url="https://kairuu-formulario.kairuuorg.workers.dev" novalidate>
+  <div class="r2"><label>Tu nombre<input name="nombre" autocomplete="name" required maxlength="80"></label><label>Empresa<input name="empresa" autocomplete="organization" required maxlength="120"></label></div>
+  <div class="r2"><label>Correo de trabajo<input name="correo" type="email" autocomplete="email" required maxlength="120"></label><label>Teléfono <span>(opcional)</span><input name="telefono" type="tel" autocomplete="tel" maxlength="30"></label></div>
+  <fieldset class="tam"><legend>Tamaño de la empresa <span>(personas)</span></legend><div class="pills"><label><input type="radio" name="tamano" value="Menos de 10 personas"><span>Menos de 10</span></label><label><input type="radio" name="tamano" value="10 a 50 personas"><span>10 a 50</span></label><label><input type="radio" name="tamano" value="51 a 200 personas"><span>51 a 200</span></label><label><input type="radio" name="tamano" value="Más de 200 personas"><span>Más de 200</span></label></div></fieldset>
+  <label>¿Qué les gustaría resolver? <span>(opcional)</span><textarea name="mensaje" maxlength="1500" placeholder="Por ejemplo: cuando alguien se va, perdemos lo que sabía"></textarea></label>
+  <label class="trampa" aria-hidden="true">No llenes este campo<input name="sitio" tabindex="-1" autocomplete="off"></label>
+  <div class="cf-turnstile" data-sitekey="0x4AAAAAAG2UngYRxKZZb257" data-language="es" data-theme="light" data-size="flexible" data-appearance="interaction-only"></div><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <label class="ok"><input type="checkbox" name="acepto" required>Acepto que Kairuu use estos datos solo para contactarme sobre el piloto.</label>
+  <button class="btn b1" type="submit">Enviar solicitud</button>
+  <p class="estado" role="status" aria-live="polite"></p>
+  <details><summary>Aviso de privacidad</summary><p>Kairuu usa tu nombre, empresa, correo, teléfono y mensaje únicamente para responder tu solicitud de piloto. No los vende ni los comparte con terceros, salvo el servicio que nos entrega el correo. Puedes pedir que los borremos o corrijamos respondiendo al correo que te enviemos.</p></details>
+ </form>
+ <script>(function(){var f=document.getElementById('pf');if(!f)return;var e=f.querySelector('.estado'),b=f.querySelector('button');
+ var M={faltan:'Escribe tu nombre y tu empresa.',correo:'Revisa tu correo, parece incompleto.',aviso:'Para enviarla, acepta el aviso de privacidad.',verificacion:'No pudimos comprobar que no eres un robot. Intenta de nuevo.',espera:'Recibimos muchas solicitudes hoy. Intenta mañana, por favor.',repetido:'Ya recibimos tu solicitud de hoy. Te escribimos pronto.'};
+ function di(t,c){e.textContent=t;e.className='estado '+(c||'')}
+ f.addEventListener('submit',function(ev){ev.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.acepto=f.acepto.checked;d.token=d['cf-turnstile-response']||'';delete d['cf-turnstile-response'];
+  if(!d.nombre||!d.empresa)return di(M.faltan,'mal');if(!f.correo.checkValidity()||!d.correo)return di(M.correo,'mal');if(!d.acepto)return di(M.aviso,'mal');
+  b.disabled=true;di('Enviando…');
+  fetch(f.dataset.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return{}})}).then(function(j){
+   if(j.ok){f.reset();di('Listo. Recibimos tu solicitud y te escribimos en menos de 2 días hábiles.','bien')}else{di(M[j.error]||'No se pudo enviar. Intenta de nuevo en unos minutos.','mal')}
+  }).catch(function(){di('No se pudo enviar. Revisa tu conexión e intenta de nuevo.','mal')}).finally(function(){b.disabled=false;if(window.turnstile)try{turnstile.reset()}catch(x){}})});})();</script>
+</div></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:30px;font-size:13.5px;color:var(--dim);background:var(--bgc)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+#diag{position:fixed;left:12px;bottom:12px;z-index:20;margin:0;max-width:calc(100% - 24px);padding:8px 12px;border-radius:10px;background:rgba(11,18,48,.84);color:#fff;font:500 12.5px/1.4 Inter,sans-serif}
+</style>
+<footer><div class="wrap"><span>© 2026 Kairuu</span><span>Los nombres, datos y documentos de la demo y del simulador son ficticios.</span></div></footer>
+<p id="diag" hidden></p>
+<script>/* Kairuu · escena de la landing en WebGL, sin librerías (landing v3, 24 dic 2026).
+   La K del logo, con sus degradados oficiales, se acuesta como libro abierto y sus partículas forman los cerebros de la empresa.
+   Cada partícula sabe dónde va en la K y en un cerebro, y a qué lugar pertenece ahora (A) y a cuál va (B).
+   «reparto» decide cuántas partículas tiene cada cerebro: las que sobran en uno viajan a los que les faltan, y si nadie
+   las necesita se dispersan y se apagan. Así se ven los flujos: lo que alguien enseña pasa al cerebro de su área, etc.
+
+   API (la usa landing.html):
+     const E = KXE.crear(canvas, {n})
+     E.nodo(id, x, y, r)            centro en px de la ventana y radio en px; ids: k ops cen fin yo ella sabe agente kai
+     E.k(x, y, alto, libro)          la K: centro y alto en px; libro 0 (de pie) … 1 (acostada, libro abierto)
+     E.reparto({id: peso}, ms, op)   pesos sobre CAP (2400); op.desde {id:'nada'} = aparece de la nada; op.origen {id:'otro'}
+     E.activos([ids] | null)         atenúa los demás cerebros
+     E.enlaces([[id, a, b], ...])    y E.enlace(id, 'base'|'open'|'blocked'|'veil'|'hidden')
+     E.pulso([ids], '#hex', ms)      un paquete de luz que recorre el camino; devuelve una promesa
+     E.destello(id, '#hex')
+     E.voz({nivel, escucha, tinte, tinte2, velo})   el copiloto de «Pruébalo» (nodo kai)
+     E.fondo(d)  0 claro … 1 azul de la marca      E.alfa(a)  apaga toda la escena
+     E.puntero(x, y)  (solo mouse)    E.polvo(x, y, s)   centro y escala del polvo en px
+     E.cuadro(t, dt)                  dibuja un cuadro; E.ok dice si hay WebGL; E.N, E.dibujadas */
+(function () {
+const IDS = ['k', 'ops', 'cen', 'fin', 'yo', 'ella', 'sabe', 'agente', 'kai'], IX = {}; IDS.forEach((id, i) => IX[id] = i);
+const CAP = 2400, DUST = .06, AR = 470 / 496;
+const UP = 'M118 224 C210 188 288 118 352 18 Q364 0 384 0 L448 0 Q464 2 454 16 C380 122 262 236 126 242 Q102 240 118 224 Z',
+  LO = 'M118 272 Q102 256 126 254 C262 260 380 374 454 480 Q464 494 448 496 L384 496 Q364 496 352 478 C288 378 210 308 118 272 Z';
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+const cl = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
+function rng(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* la K exacta del logo (asta con esquinas redondeadas y los dos brazos), en píxeles */
+function kPix() {
+  const S = 2, W = 470 * S, H = 496 * S, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.scale(S, S); x.fillStyle = '#000';
+  const r = 18; x.beginPath(); x.moveTo(r, 0); x.lineTo(86 - r, 0); x.arcTo(86, 0, 86, r, r); x.lineTo(86, 496 - r); x.arcTo(86, 496, 86 - r, 496, r);
+  x.lineTo(r, 496); x.arcTo(0, 496, 0, 496 - r, r); x.lineTo(0, r); x.arcTo(0, 0, r, 0, r); x.closePath(); x.fill();
+  x.fill(new Path2D(UP)); x.fill(new Path2D(LO));
+  const d = x.getImageData(0, 0, W, H).data, ins = [], edg = [];
+  for (let j = 1; j < H - 1; j++) for (let i = 1; i < W - 1; i++) {
+    const p = j * W + i; if (d[p * 4 + 3] < 128) continue; ins.push(p);
+    if (d[p * 4 - 1] < 128 || d[p * 4 + 7] < 128 || d[(p - W) * 4 + 3] < 128 || d[(p + W) * 4 + 3] < 128) edg.push(p);
+  }
+  return { ins, edg, W, S };
+}
+
+/* ruido simplex 3D: los pliegues del cerebro */
+const SN = (() => {
+  const g = [1, 1, 0, -1, 1, 0, 1, -1, 0, -1, -1, 0, 1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, -1, 0, 1, 1, 0, -1, 1, 0, 1, -1, 0, -1, -1], p = new Uint8Array(512), r = rng(1337), q = [...Array(256).keys()];
+  for (let i = 255; i > 0; i--) { const j = (r() * (i + 1)) | 0; [q[i], q[j]] = [q[j], q[i]]; } for (let i = 0; i < 512; i++) p[i] = q[i & 255]; const G = 1 / 6;
+  const c = (h, x, y, z) => { let t = .6 - x * x - y * y - z * z; if (t < 0) return 0; t *= t; h = (h % 12) * 3; return t * t * (g[h] * x + g[h + 1] * y + g[h + 2] * z); };
+  return (x, y, z) => {
+    const s = (x + y + z) / 3, i = Math.floor(x + s), j = Math.floor(y + s), k = Math.floor(z + s), t = (i + j + k) * G, x0 = x - i + t, y0 = y - j + t, z0 = z - k + t; let a, b, e, f, h, l;
+    if (x0 >= y0) { if (y0 >= z0) { a = 1; b = 0; e = 0; f = 1; h = 1; l = 0; } else if (x0 >= z0) { a = 1; b = 0; e = 0; f = 1; h = 0; l = 1; } else { a = 0; b = 0; e = 1; f = 1; h = 0; l = 1; } }
+    else { if (y0 < z0) { a = 0; b = 0; e = 1; f = 0; h = 1; l = 1; } else if (x0 < z0) { a = 0; b = 1; e = 0; f = 0; h = 1; l = 1; } else { a = 0; b = 1; e = 0; f = 1; h = 1; l = 0; } }
+    const I = i & 255, J = j & 255, K = k & 255;
+    return 32 * (c(p[I + p[J + p[K]]], x0, y0, z0) + c(p[I + a + p[J + b + p[K + e]]], x0 - a + G, y0 - b + G, z0 - e + G) + c(p[I + f + p[J + h + p[K + l]]], x0 - f + 2 * G, y0 - h + 2 * G, z0 - l + 2 * G) + c(p[I + 1 + p[J + 1 + p[K + 1]]], x0 - .5, y0 - .5, z0 - .5));
+  };
+})();
+const sm = (v) => { v = cl(v); return v * v * (3 - 2 * v); };
+
+/* las partículas: su lugar en la K, en un cerebro (esfera con pliegues, cisura, interior y órbitas) y sus semillas */
+function construir(N) {
+  const r = rng(7), kp = kPix(), aK = new Float32Array(N * 4), aB = new Float32Array(N * 4), aS = new Float32Array(N * 4), aA = new Float32Array(N * 3);
+  for (let n = 0; n < N; n++) {
+    const s = [r(), r(), r(), r()]; aS.set(s, n * 4);
+    let u = r() * 2 - 1, t = r() * 6.2832, q = Math.sqrt(1 - u * u); aA.set([q * Math.cos(t), u, q * Math.sin(t)], n * 3);
+    if (n < N * DUST) aK.set([(r() - .5) * 3.4, (r() - .5) * 2.4, (r() - .5) * 1.4, 2], n * 4);
+    else { const L = r() < .24 ? kp.edg : kp.ins, p = L[(r() * L.length) | 0], lx = (p % kp.W + r()) / kp.S, ly = (((p / kp.W) | 0) + r()) / kp.S; aK.set([(lx / 470 - .5) * AR, .5 - ly / 496, (r() - .5) * .045, lx <= 94 ? 0 : 1], n * 4); }
+    for (;;) {
+      u = r() * 2 - 1; t = r() * 6.2832; q = Math.sqrt(1 - u * u); const x = q * Math.cos(t), y = u, z = q * Math.sin(t), k = r();
+      if (k < .8) {
+        const nn = SN(x * 2.1 + 11, y * 2.1 + 3, z * 2.1 + 7) * .7 + SN(x * 4.6 + 1, y * 4.6 + 9, z * 4.6 + 5) * .3; let rg = 1 - Math.abs(nn); rg = rg * rg * rg;
+        if (r() > .08 + .92 * rg) continue; if (Math.abs(x) < .05 && y > -.2 && r() < .9) continue;
+        const R = (1 + .06 * (rg - .5)) * (1 + (r() - .5) * .02), sx = x < 0 ? -1 : 1; aB.set([x * R + sx * .035, y * R * .86, z * R * 1.12, Math.min(.99, rg)], n * 4);
+      } else if (k < .92) { const R = Math.cbrt(r()) * .8; aB.set([x * R, y * R * .86, z * R * 1.12, 1], n * 4); }
+      else { const R = 1.08 + r() * .18; aB.set([x * R, y * R * .88, z * R * 1.12, 2], n * 4); }
+      break;
+    }
+  }
+  return { aK, aB, aS, aA };
+}
+
+const VS = `precision highp float;
+attribute vec4 aK;attribute vec4 aB;attribute vec4 aS;attribute vec3 aA;attribute vec2 aN;
+uniform mat4 uPV;uniform float uT,uMix,uBook,uPx,uAsp,uPtrA,uDark,uAlpha,uLevel,uListen,uTintA,uVeil;
+uniform vec2 uPtr,uTilt;uniform vec4 uN[9];uniform vec4 uP[9];uniform vec3 uC1[9];uniform vec3 uC2[9];uniform vec3 uFC[9];
+uniform vec3 uTint,uTint2;uniform vec4 uDust;
+varying vec3 vC;varying float vA;
+vec3 rX(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);}
+vec3 rY(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);}
+vec3 rZ(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x-s*p.y,s*p.x+c*p.y,p.z);}
+vec3 rA(vec3 p,vec3 k,float a){float c=cos(a),s=sin(a);return p*c+cross(k,p)*s+k*dot(k,p)*(1.-c);}
+float ss(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}
+/* degradados oficiales del logo: asta (vertical) #0A3CFF→#0646FF→#0030C8; brazos (horizontal) #00A2FF→#0A55FF→#0A3CFF */
+vec3 colorK(){
+ if(aK.w<.5){float t=clamp(.5-aK.y,0.,1.);return t<.5?mix(vec3(.039,.235,1.),vec3(.024,.275,1.),t*2.):mix(vec3(.024,.275,1.),vec3(0.,.188,.784),(t-.5)*2.);}
+ float t=clamp(((aK.x/.9476+.5)*470.-112.)/346.,0.,1.);
+ return t<.55?mix(vec3(0.,.635,1.),vec3(.039,.333,1.),t/.55):mix(vec3(.039,.333,1.),vec3(.039,.235,1.),(t-.55)/.45);}
+vec3 colorNodo(int i){
+ if(i==2){float s=aS.w;return s<.3?vec3(.039,.235,1.):s<.5?vec3(0.,.5,.784):s<.65?vec3(.416,.31,.847):s<.78?vec3(.059,.604,.478):s<.88?vec3(.878,.416,.063):vec3(.831,.165,.384);}
+ return aS.w<.55?uC1[i]:uC2[i];}
+/* la K (o el libro): el asta es el lomo y los brazos, las páginas */
+vec3 enK(){
+ vec3 k=aK.xyz;float d=max(0.,k.x+.29);
+ k.z+=uBook*((.5*d*d+.06*d)*(.8+.4*aS.y)+.035*d*sin(uT*1.3+d*5.+aS.x*.6));
+ float tt=uT*(.5+aS.w*.7);
+ k+=vec3(sin(tt+aS.x*6.283),cos(tt*.9+aS.y*6.283),sin(tt*.7+aS.z*6.283))*.0035;
+ k=rZ(k,1.5708*uBook);k=rX(k,-.38*uBook);k=rY(k,.25*uBook);k=rY(k,uTilt.x);k=rX(k,uTilt.y);
+ return k*uN[0].w+uN[0].xyz;}
+/* un cerebro: gira despacio, se ilumina desde arriba a la izquierda y su cara de atrás es más tenue */
+vec3 enCerebro(int i,out float lit,out float ins){
+ vec3 b=aB.xyz;float orb=step(1.5,aB.w);ins=step(.999,aB.w)*(1.-orb);float shl=1.-orb-ins,kai=i==8?1.:0.;
+ float sp=(.1+aS.y*.25)*(1.+kai*(2.2*uListen+1.6*uLevel));
+ b=mix(b,rA(b,aA,uT*sp),orb);b=mix(b,rA(b,aA,uT*.12),ins);
+ vec3 nb=normalize(b+1e-5);float rip=.5+.5*sin(dot(nb,vec3(.25,1.,.35))*9.-uT*7.);
+ b+=kai*(nb*(uLevel*(.035+.075*rip)*(1.-ins))-b*(.08*uListen));
+ b*=1.+.012*sin(uT*1.3+float(i));
+ float g=uP[i].z;b=rY(b,g);b=rX(b,.5);
+ vec3 nr=normalize(rX(rY(nb,g),.5));
+ float l=(.5+.5*max(0.,dot(nr,normalize(vec3(-.45,.6,.65)))))*mix(.2,1.,ss(-.55,.65,nr.z));
+ lit=shl*l*mix(.42,1.,aB.w*shl)*mix(.5,1.,ss(0.,.45,abs(nr.z)))*1.45+ins+orb*mix(.45,1.,ss(-.5,.6,nr.z));
+ return b*uN[i].w+uN[i].xyz;}
+/* dónde está una partícula en un lugar: la K, un cerebro o «ida» (dispersa alrededor de donde estaba, apagada) */
+vec3 donde(float n,out float vis,out float lit,out float ins,out vec3 col,out float na,out float fl,out vec3 fc){
+ lit=1.;ins=0.;
+ if(n>19.5){int o=int(n-20.+.5);vis=0.;col=o==0?colorK():colorNodo(o);na=1.;fl=0.;fc=vec3(1.);
+  return uN[o].xyz+aA*(1.4+2.*aS.y)*max(uN[o].w,.08)*1.3+vec3(0.,0.,-.4*aS.z);}
+ int i=int(n+.5);vis=1.;na=uP[i].x;fl=uP[i].y;fc=uFC[i];
+ if(i==0){col=colorK();return enK();}
+ col=colorNodo(i);return enCerebro(i,lit,ins);}
+void main(){
+ vec3 p,col;float vis,lit,ins,na,fl,isKai=0.;vec3 fc;
+ if(aK.w>1.5){
+  float tt=uT*(.5+aS.w*.7);
+  p=uDust.xyz+aK.xyz*vec3(.6,.75,.8)*uDust.w+vec3(sin(tt*.6+aS.x*9.),cos(tt*.5+aS.y*9.),0.)*.025*uDust.w;
+  col=mix(vec3(.5,.58,.85),vec3(1.),uDark);vis=mix(.2,.55,uDark);lit=1.;ins=0.;na=1.;fl=0.;fc=vec3(1.);
+ }else{
+  float vA_,lA,iA,naA,flA,vB_,lB,iB,naB,flB;vec3 cA,cB,fcA,fcB;
+  vec3 pA=donde(aN.x,vA_,lA,iA,cA,naA,flA,fcA),pB=donde(aN.y,vB_,lB,iB,cB,naB,flB,fcB);
+  float dl=aS.x*.5,f=abs(aN.x-aN.y)<.5?1.:ss(dl,dl+.45,uMix),dd=length(pB-pA);
+  vec3 mid=mix(pA,pB,.5)+vec3(0.,.22*dd,0.)+aA*.15*dd;
+  p=mix(mix(pA,mid,f),mix(mid,pB,f),f);
+  vis=mix(vA_,vB_,f);lit=mix(lA,lB,f);ins=mix(iA,iB,f);col=mix(cA,cB,f);na=mix(naA,naB,f);fl=mix(flA,flB,f);fc=mix(fcA,fcB,f);
+  isKai=(aN.y>7.5&&aN.y<8.5)?f:0.;
+ }
+ if(vis*uAlpha<.004){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=0.;vC=vec3(0.);vA=0.;return;}
+ vec4 c=uPV*vec4(p,1.);vec2 n=c.xy/c.w,dv=(n-uPtr)*vec2(uAsp,1.);
+ n+=normalize(dv+1e-6)/vec2(uAsp,1.)*uPtrA*exp(-dot(dv,dv)/.018)*.09;c.xy=n*c.w;gl_Position=c;
+ gl_PointSize=clamp(uPx*(.55+.9*aS.y)*(5./c.w)*mix(1.,.75,ins)*(1.+isKai*.35*uLevel)*(1.+.3*fl)*(aK.w>1.5?.8:1.),1.,uPx*4.);
+ /* sobre el azul de la marca, las partículas son blancas, hielo y cian */
+ vec3 dc=aS.w<.55?vec3(1.):(aS.w<.85?vec3(.76,.89,1.):vec3(.45,.82,1.));
+ col=mix(col,dc,uDark);
+ col=mix(col,fc,fl*.75);
+ col=mix(col,mix(uTint,uTint2,ins),uTintA*isKai*(.55+.45*aS.w));
+ vC=col;
+ float a=mix(.5,.95,aS.y)*vis*lit*na;
+ a*=mix(1.,.38,ins)*mix(1.,.08,ins*uVeil*isKai);
+ a*=1.+.5*uLevel*isKai+.6*fl;
+ vA=clamp(a*uAlpha,0.,1.);}`;
+const FS = `precision mediump float;varying vec3 vC;varying float vA;
+void main(){vec2 c=gl_PointCoord-.5;float r=dot(c,c);if(r>.25)discard;float a=vA*(1.-smoothstep(.06,.25,r));gl_FragColor=vec4(vC*a,a);}`;
+/* enlaces y pulsos: pocos puntos que se arman en la CPU cada cuadro */
+const VS2 = `precision highp float;attribute vec3 aP;attribute vec4 aC;attribute float aZ;uniform mat4 uPV;varying vec4 vC;
+void main(){gl_Position=uPV*vec4(aP,1.);gl_PointSize=aZ;vC=aC;}`;
+const FS2 = `precision mediump float;varying vec4 vC;void main(){vec2 c=gl_PointCoord-.5;float r=dot(c,c);if(r>.25)discard;gl_FragColor=vC*(1.-smoothstep(.05,.25,r));}`;
+
+function crear(cv, o) {
+  o = o || {};
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = o.n || 40000, ND = Math.floor(N * DUST);
+  const opts = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!o.conservar };
+  let gl = null; try { gl = cv.getContext('webgl', opts) || cv.getContext('experimental-webgl', opts); } catch (e) { gl = null; }
+  const E = { ok: false, N, dibujadas: N, IDS };
+  /* datos de las partículas y su reparto: al empezar, todas «idas» alrededor de la K (la entrada las junta) */
+  const D = gl ? construir(N) : null, aN = new Float32Array(N * 2).fill(20);
+  const W = {}; IDS.forEach((id) => W[id] = 0);
+  const nodos = IDS.map(() => ({ x: 0, y: 0, r: 1, a: 1, aObj: 1, fl: 0, fc: [1, 1, 1], g: Math.random() * 6 }));
+  const kk = { x: 0, y: 0, alto: 1, libro: 0 };
+  const P = {
+    mix: 1, mixT0: 0, mixDur: 1, dark: 0, alfa: 1, nivel: 0, escucha: 0, tinte: [1, 1, 1], tinte2: [1, 1, 1], tA: 0, tAObj: 0, velo: 0, veloObj: 0,
+    ptr: [9, 9], ptrA: 0, ptrT: -9, tilt: [0, 0], polvo: [0, 0, 1], T: 0,
+  };
+  let Wd = 1, Hd = 1, DPR = 1, PV = new Float32Array(16), prog = null, prog2 = null, U = {}, U2 = {}, bN = null, b2 = null;
+  const FOV = 30 * Math.PI / 180, CAM = 5, HH = Math.tan(FOV / 2) * CAM;
+  const wx = (px) => (px / Wd * 2 - 1) * HH * (Wd / Hd), wy = (py) => -(py / Hd * 2 - 1) * HH, ws = (s) => s / Hd * 2 * HH;
+  function sh(t, s) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); return x; }
+  function programa(vs, fs) { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(p)); return null; } return p; }
+  const bufs = {};
+  function initGL() {
+    prog = programa(VS, FS); prog2 = programa(VS2, FS2); if (!prog || !prog2) return false;
+    gl.useProgram(prog);
+    for (const [nm, arr, sz, din] of [['aK', D.aK, 4], ['aB', D.aB, 4], ['aS', D.aS, 4], ['aA', D.aA, 3], ['aN', aN, 2, 1]]) {
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, din ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
+      bufs[nm] = { b, l: gl.getAttribLocation(prog, nm), sz }; if (nm === 'aN') bN = b;
+    }
+    U = {}; for (const u of ['uPV', 'uT', 'uMix', 'uBook', 'uPx', 'uAsp', 'uPtrA', 'uDark', 'uAlpha', 'uLevel', 'uListen', 'uTintA', 'uVeil', 'uPtr', 'uTilt', 'uN', 'uP', 'uC1', 'uC2', 'uFC', 'uTint', 'uTint2', 'uDust']) U[u] = gl.getUniformLocation(prog, u);
+    U2 = { uPV: gl.getUniformLocation(prog2, 'uPV') }; b2 = gl.createBuffer();
+    const C1 = new Float32Array(27), C2 = new Float32Array(27);
+    (o.colores || []).forEach(([id, a, b]) => { const i = IX[id]; C1.set(hex(a), i * 3); C2.set(hex(b), i * 3); });
+    gl.uniform3fv(U.uC1, C1); gl.uniform3fv(U.uC2, C2);
+    gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
+    return true;
+  }
+  if (gl) {
+    E.ok = initGL();
+    cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); E.ok = false; });
+    cv.addEventListener('webglcontextrestored', () => { E.ok = initGL(); medir(); });
+  }
+  function medir() {
+    const w = cv.clientWidth || innerWidth, h = cv.clientHeight || innerHeight; DPR = Math.min(devicePixelRatio || 1, 2); Wd = w; Hd = h;
+    cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR); if (gl) gl.viewport(0, 0, cv.width, cv.height);
+    const a = w / h, t = 1 / Math.tan(FOV / 2), nr = .1, fr = 50, nf = 1 / (nr - fr);
+    PV = new Float32Array([t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (fr + nr) * nf, -1, 0, 0, 2 * fr * nr * nf - (fr + nr) * nf * CAM, CAM]);
+  }
+  medir(); addEventListener('resize', medir);
+
+  /* ---- API ---- */
+  E.nodo = (id, x, y, r) => { const n = nodos[IX[id]]; n.x = x; n.y = y; n.r = r; };
+  E.k = (x, y, alto, libro) => { kk.x = x; kk.y = y; kk.alto = alto; kk.libro = libro; };
+  E.polvo = (x, y, s) => { P.polvo = [x, y, s]; };
+  E.fondo = (d) => { P.dark = d; };
+  E.alfa = (a) => { P.alfa = a; };
+  E.puntero = (x, y) => { P.ptr = [x, y]; P.ptrT = performance.now(); };
+  E.activos = (lista) => { nodos.forEach((n, i) => { n.aObj = !lista || lista.includes(IDS[i]) || i === 0 ? 1 : .26; }); };
+  E.voz = (v) => { P.nivel = v.nivel || 0; P.escucha = v.escucha || 0; if (v.tinte) { P.tinte = v.tinte; P.tinte2 = v.tinte2 || v.tinte; } P.tAObj = v.tinte ? 1 : 0; P.veloObj = v.velo ? 1 : 0; };
+  E.destello = (id, c) => { const n = nodos[IX[id]]; n.fl = 1; n.fc = hex(c || '#5c8dff'); };
+  E.peso = (id) => W[id] || 0;
+  /* reparto: cuántas partículas tiene cada lugar. Lo que sobra viaja a donde falta; si nadie lo necesita, se dispersa */
+  E.reparto = (pesos, ms, op) => {
+    op = op || {}; ms = RM ? 0 : (ms == null ? 1200 : ms);
+    for (let i = 0; i < N; i++) aN[2 * i] = aN[2 * i + 1];
+    Object.assign(W, pesos);
+    const NB = N - ND, meta = {}; let tot = 0;
+    for (const id of IDS) { meta[id] = Math.round((W[id] || 0) / CAP * NB); tot += meta[id]; }
+    if (tot > NB) for (const id of IDS) meta[id] = Math.floor(meta[id] * NB / tot);
+    const miembros = IDS.map(() => []), idos = [];
+    for (let p = ND; p < N; p++) { const v = aN[2 * p + 1]; if (v > 19.5) idos.push(p); else miembros[v | 0].push(p); }
+    /* al azar: así cada cerebro queda repartido en todo el arreglo y, si el equipo dibuja menos partículas, ninguno desaparece */
+    const mezclar = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0, t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+    mezclar(idos); miembros.forEach(mezclar);
+    const libres = [];
+    IDS.forEach((id, i) => { let sobra = miembros[i].length - meta[id]; while (sobra-- > 0) libres.push([miembros[i].pop(), i]); });
+    mezclar(libres);
+    for (const id of (op.orden || IDS)) {
+      const i = IX[id]; let falta = meta[id] - miembros[i].length; if (falta <= 0) continue;
+      const org = op.origen && op.origen[id] != null ? IX[op.origen[id]] : i;
+      const deIdos = () => { while (falta > 0 && idos.length) { const p = idos.pop(); aN[2 * p + 1] = i; aN[2 * p] = 20 + org; miembros[i].push(p); falta--; } };
+      const deLibres = () => { while (falta > 0 && libres.length) { const [p] = libres.pop(); aN[2 * p + 1] = i; miembros[i].push(p); falta--; } };
+      if (op.desde && op.desde[id] === 'nada') { deIdos(); deLibres(); } else { deLibres(); deIdos(); }
+    }
+    for (const [p, src] of libres) aN[2 * p + 1] = 20 + src;
+    if (gl && E.ok) { gl.bindBuffer(gl.ARRAY_BUFFER, bN); gl.bufferSubData(gl.ARRAY_BUFFER, 0, aN); }
+    P.mix = ms ? 0 : 1; P.mixT0 = performance.now(); P.mixDur = ms || 1;
+  };
+  /* enlaces y pulsos */
+  const enl = {}, pulsos = [];
+  const EST = { base: ['#9DB0EA', .6], open: ['#1F6FE5', .85], blocked: ['#D9485F', .75], veil: ['#C99A1E', .85], hidden: ['#9DB0EA', 0] };
+  E.enlaces = (lista) => { for (const [id, a, b] of lista) enl[id] = { a, b, est: 'hidden', al: 0, c: hex(EST.hidden[0]) }; };
+  E.enlace = (id, est) => { if (enl[id]) enl[id].est = est; };
+  E.pulso = (camino, color, ms) => new Promise((res) => { if (RM || !E.ok) return res(); pulsos.push({ camino, c: hex(color || '#1F6FE5'), t0: performance.now(), dur: ms || 650, res }); });
+  E.limpiar = () => { for (const p of pulsos.splice(0)) p.res(); };
+
+  const MAXO = 4000, ov = new Float32Array(MAXO * 8);
+  function px2w(x, y) { return [wx(x), wy(y), 0]; }
+  function cuadro(T, dt) {
+    if (!E.ok) return;
+    P.T = T;
+    const now = performance.now();
+    P.mix = P.mixDur ? cl((now - P.mixT0) / P.mixDur) : 1;
+    const a1 = 1 - Math.exp(-dt * 6);
+    for (const n of nodos) { n.a += (n.aObj - n.a) * a1; n.fl *= Math.exp(-dt * 2.4); if (!RM) n.g += dt * .18; }
+    P.tA += (P.tAObj - P.tA) * (1 - Math.exp(-dt * 3)); P.velo += (P.veloObj - P.velo) * (1 - Math.exp(-dt * 3));
+    P.ptrA += ((now - P.ptrT < 1400 ? 1 : 0) - P.ptrA) * (1 - Math.exp(-dt * 4));
+    const tx = P.ptr[0] < 2 ? P.ptr[0] * .28 : 0, ty = P.ptr[1] < 2 ? -P.ptr[1] * .18 : 0;
+    P.tilt[0] += (tx - P.tilt[0]) * (1 - Math.exp(-dt * 3)); P.tilt[1] += (ty - P.tilt[1]) * (1 - Math.exp(-dt * 3));
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    if (P.alfa < .004) return;
+    /* partículas */
+    gl.useProgram(prog);
+    for (const nm in bufs) { const b = bufs[nm]; gl.bindBuffer(gl.ARRAY_BUFFER, b.b); gl.enableVertexAttribArray(b.l); gl.vertexAttribPointer(b.l, b.sz, gl.FLOAT, false, 0, 0); }
+    const uN = new Float32Array(36), uP = new Float32Array(36), uFC = new Float32Array(27);
+    nodos.forEach((n, i) => {
+      if (i === 0) uN.set([wx(kk.x), wy(kk.y), 0, ws(kk.alto)], 0); else uN.set([wx(n.x), wy(n.y), 0, ws(n.r)], i * 4);
+      uP.set([n.a, n.fl, RM ? .3 : .55 * Math.sin(n.g) + .2, 0], i * 4); uFC.set(n.fc, i * 3);
+    });
+    gl.uniformMatrix4fv(U.uPV, false, PV); gl.uniform4fv(U.uN, uN); gl.uniform4fv(U.uP, uP); gl.uniform3fv(U.uFC, uFC);
+    const f1 = (n, v) => gl.uniform1f(U[n], v);
+    f1('uT', T); f1('uMix', P.mix); f1('uBook', kk.libro); f1('uPx', (innerWidth <= 900 ? 1.75 : 2.1) * DPR); f1('uAsp', Wd / Hd);
+    f1('uPtrA', P.ptrA * (1 - kk.libro * .6)); f1('uDark', P.dark); f1('uAlpha', P.alfa); f1('uLevel', P.nivel * (RM ? .4 : 1)); f1('uListen', P.escucha);
+    f1('uTintA', P.tA); f1('uVeil', P.velo);
+    gl.uniform2f(U.uPtr, P.ptr[0], P.ptr[1]); gl.uniform2f(U.uTilt, P.tilt[0], P.tilt[1]);
+    gl.uniform3fv(U.uTint, P.tinte); gl.uniform3fv(U.uTint2, P.tinte2);
+    gl.uniform4f(U.uDust, wx(P.polvo[0]), wy(P.polvo[1]), 0, ws(P.polvo[2]));
+    gl.drawArrays(gl.POINTS, 0, E.dibujadas);
+    for (const nm in bufs) gl.disableVertexAttribArray(bufs[nm].l);
+    /* enlaces (puntos) y pulsos (cometas de luz) */
+    let k = 0; const put = (x, y, c, a, z) => { if (k >= MAXO) return; ov.set([wx(x), wy(y), 0, c[0] * a, c[1] * a, c[2] * a, a, z * DPR], k * 8); k++; };
+    const pos = (id) => id === 'k' ? { x: kk.x, y: kk.y, r: kk.alto * .22 } : nodos[IX[id]];
+    for (const id in enl) {
+      const L = enl[id], e = EST[L.est] || EST.hidden; L.al += (e[1] - L.al) * a1; const c2 = hex(e[0]); for (let j = 0; j < 3; j++) L.c[j] += (c2[j] - L.c[j]) * a1;
+      if (L.al < .02) continue;
+      const A = pos(L.a), B = pos(L.b), dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy); if (d < 1) continue;
+      const t0 = A.r * 1.12 / d, t1 = 1 - B.r * 1.12 / d; if (t1 <= t0) continue;
+      const pasoPx = 9, m = Math.max(2, Math.floor((t1 - t0) * d / pasoPx)), flujo = L.est === 'open' ? (T * 40 / pasoPx) % 1 : 0;
+      for (let j = 0; j <= m; j++) {
+        const t = t0 + (t1 - t0) * ((j + flujo) / m); if (t > t1) continue;
+        if (L.est === 'blocked' && Math.abs(t - (t0 + t1) / 2) < .09) continue;
+        const brillo = L.est === 'open' ? .55 + .45 * Math.sin((t * d / 26) - T * 5) : 1;
+        put(A.x + dx * t, A.y + dy * t, L.c, L.al * brillo * P.alfa * (1 - P.dark), L.est === 'blocked' ? 3.4 : 2.8);
+      }
+    }
+    for (let i = pulsos.length - 1; i >= 0; i--) {
+      const q = pulsos[i], u = (now - q.t0) / q.dur;
+      if (u >= 1) { pulsos.splice(i, 1); q.res(); continue; }
+      const pts = q.camino.map(pos); let tot = 0; const seg = [];
+      for (let j = 0; j < pts.length - 1; j++) { const s = Math.hypot(pts[j + 1].x - pts[j].x, pts[j + 1].y - pts[j].y); seg.push(s); tot += s; }
+      const e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      for (let j = 0; j < 16; j++) {
+        let s = e * tot - j * 4.5; if (s < 0) break; let w = 0;
+        while (w < seg.length - 1 && s > seg[w]) { s -= seg[w]; w++; }
+        const A = pts[w], B = pts[w + 1], t = seg[w] ? Math.min(1, s / seg[w]) : 0;
+        put(A.x + (B.x - A.x) * t, A.y + (B.y - A.y) * t, q.c, (1 - j / 16) * P.alfa, j ? 5 - j * .2 : 8);
+      }
+    }
+    if (k) {
+      gl.useProgram(prog2); gl.uniformMatrix4fv(U2.uPV, false, PV);
+      gl.bindBuffer(gl.ARRAY_BUFFER, b2); gl.bufferData(gl.ARRAY_BUFFER, ov.subarray(0, k * 8), gl.DYNAMIC_DRAW);
+      const lp = gl.getAttribLocation(prog2, 'aP'), lc = gl.getAttribLocation(prog2, 'aC'), lz = gl.getAttribLocation(prog2, 'aZ');
+      gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 3, gl.FLOAT, false, 32, 0);
+      gl.enableVertexAttribArray(lc); gl.vertexAttribPointer(lc, 4, gl.FLOAT, false, 32, 12);
+      gl.enableVertexAttribArray(lz); gl.vertexAttribPointer(lz, 1, gl.FLOAT, false, 32, 28);
+      gl.drawArrays(gl.POINTS, 0, k);
+      gl.disableVertexAttribArray(lp); gl.disableVertexAttribArray(lc); gl.disableVertexAttribArray(lz);
+    }
+  }
+  E.cuadro = (T, dt) => { try { cuadro(T, dt); } catch (e) { console.error(e); E.ok = false; } };
+  /* sin WebGL los pulsos se resuelven al momento y la página sigue funcionando con su texto */
+  if (!E.ok) E.pulso = () => Promise.resolve();
+  return E;
+}
+window.KXE = { crear, IDS, CAP };
+})();
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+const cl=v=>v<0?0:v>1?1:v,sm=v=>{v=cl(v);return v*v*(3-2*v)},AR=470/496;
+const MOV=matchMedia('(max-width: 900px)').matches||matchMedia('(pointer: coarse)').matches;
+
+/* ---------- la escena (fuente/escena.js) ---------- */
+const E=KXE.crear($('gl'),{n:MOV?24000:52000,colores:[['ops','#0a3cff','#0080c8'],['yo','#0a3cff','#0080c8'],['sabe','#0a3cff','#0080c8'],['fin','#5a3fe0','#8b6cff'],['ella','#5a3fe0','#8b6cff'],['agente','#0f9a7a','#2fbf96'],['kai','#0a3cff','#00a2ff']]});
+if(!E.ok)document.documentElement.classList.add('sin-gl');
+const CAP=KXE.CAP,CERO={k:0,ops:0,cen:0,fin:0,yo:0,ella:0,sabe:0,agente:0,kai:0},RED={...CERO,yo:220,ops:560,cen:980,fin:460,ella:180};
+/* la red de cerebros, en las mismas posiciones que la v2 (unidades de escena) */
+/* en los pasos 1 y 2 el área (el libro) y quien más sabe se ven grandes (FOCO); del 3 en adelante, la red completa */
+const FOCO={ops:{p:[1,-1],r:1.75},sabe:{p:[-3.6,1.9],r:1.15}};
+const SPAN={x:6.4,y:4.5},NODOS={yo:{p:[-5.3,-2.3],r:.55},ops:{p:[-2.9,.7],r:1.15},cen:{p:[0,2.3],r:1.6},fin:{p:[2.9,.7],r:1.15},ella:{p:[5.3,-2.3],r:.55},sabe:{p:[-4.8,3.5],r:.75},agente:{p:[.9,-2.7],r:.5}};
+const LINKS=[['yo-ops','yo','ops'],['ops-cen','ops','cen'],['cen-fin','cen','fin'],['fin-ella','fin','ella'],['sabe-ops','sabe','ops'],['sabe-k','sabe','k'],['ops-agente','ops','agente']];
+E.enlaces(LINKS);
+const M={};
+/* ---------- etiquetas bajo cada cerebro ---------- */
+const lb={};for(const id of ['k','ops','cen','fin','yo','ella','sabe','agente']){const d=document.createElement('div');d.className='hl';d.innerHTML='<b></b><span></span>';$('hlabels').appendChild(d);lb[id]=d}
+let LB={};function rotular(o){LB=o;for(const id in lb){const d=lb[id];if(o[id]){d.firstChild.textContent=o[id][0];d.lastChild.textContent=o[id][1]||''}}}
+const L3={yo:['Tú','almacén'],ops:['Operaciones','tu área'],cen:['Cerebro central','une y protege'],fin:['Finanzas','cuida lo suyo'],ella:['Responsable','de Finanzas']};
+const L4={...L3,fin:['Finanzas','da lo esencial']};
+const L5={yo:['Tú','responsable'],ops:['Operaciones','ve venir un problema']};
+
+/* ---------- los 5 pasos: avanzan con el scroll y cada uno arranca solo ---------- */
+const NOM=['El problema','Con Kairuu','Pregunta','Lo esencial','Anticipa'];
+let paso=-1,tok=0;const vivo=t=>t===tok;
+function irA(id){const el=$(id);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+function ruta(n){document.querySelectorAll('.ruta button').forEach((b,k)=>{k++;b.classList.toggle('visto',k<n);if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ $('rutat').innerHTML=n>=1&&n<=5?`<b>${n} de 5</b>${NOM[n-1]}`:'Cómo funciona, en 5 pasos'}
+function entrar(n){if(n===paso)return;const ant=paso;paso=n;const t=++tok;ruta(n);E.limpiar();escena(n,t,ant)}
+async function repetir(t,fn,pausa){do{await fn();if(!vivo(t)||RM)return;await wait(pausa)}while(vivo(t))}
+function sinEnlaces(){for(const [id] of LINKS)E.enlace(id,'hidden')}
+function basica(){E.activos(null);sinEnlaces();for(const l of ['yo-ops','ops-cen','cen-fin','fin-ella'])E.enlace(l,'base')}
+async function escena(n,t,ant){
+ if(n===0){E.activos(null);sinEnlaces();rotular({});E.reparto({...CERO,k:CAP},ant<0?1900:1500)}
+ else if(n===1){E.activos(null);sinEnlaces();E.enlace('sabe-k','base');E.reparto({...CERO,k:1500,sabe:700},1400);
+  rotular({k:['Su área','lo poco que está escrito'],sabe:['Quien más sabe','12 años en el almacén']});
+  await wait(1600);if(!vivo(t))return;E.enlace('sabe-k','blocked');E.reparto({sabe:0},2400);rotular({k:['Su área','lo poco que está escrito'],sabe:['Se va','y se pierde lo que sabe']})}
+ else if(n===2){E.activos(null);sinEnlaces();E.enlace('sabe-ops','open');E.reparto({...CERO,ops:1200,sabe:700},1500,{desde:{sabe:'nada'}});
+  rotular({sabe:['Quien más sabe','enseña mientras trabaja'],ops:['Su área','aprende de ella']});
+  await wait(1200);if(!vivo(t))return;for(let k=0;k<2;k++){await E.pulso(['sabe','ops'],'#1f6fe5',600);if(!vivo(t))return}
+  E.reparto({sabe:350,ops:1550},1600);await wait(1300);if(!vivo(t))return;E.reparto({sabe:0,ops:1900},2400);rotular({sabe:['Se va','lo que enseñó se queda'],ops:['Su área','ahora sabe lo que ella']})}
+ else if(n===3){basica();E.reparto({...RED},1700);rotular(L3);await wait(900);if(!vivo(t)||RM)return;
+  repetir(t,async()=>{await E.pulso(['yo','ops'],'#1f6fe5',650);if(!vivo(t))return;E.destello('ops','#5c8dff');await wait(350);if(!vivo(t))return;await E.pulso(['ops','yo'],'#3c5bd6',600)},2200)}
+ else if(n===4){basica();E.reparto({...RED},1200);E.enlace('cen-fin','veil');rotular(L4);await wait(600);if(!vivo(t)||RM)return;
+  repetir(t,async()=>{await E.pulso(['yo','ops','cen'],'#1f6fe5',600);if(!vivo(t))return;await E.pulso(['cen','fin'],'#c99a1e',750);if(!vivo(t))return;await E.pulso(['fin','cen','ops','yo'],'#3c5bd6',560)},2200)}
+ else if(n===5){basica();E.activos(['yo','ops','agente','cen']);E.reparto({...RED},1000);rotular(L5);await wait(700);if(!vivo(t))return;E.destello('ops','#e08a1e');await wait(900);if(!vivo(t))return;
+  E.reparto({agente:200,ops:360},1400);E.enlace('ops-agente','open');rotular({...L5,agente:['Agente','prepara el trabajo']});await E.pulso(['ops','agente'],'#0f9a7a',700);if(!vivo(t))return;await wait(900);if(!vivo(t))return;
+  E.enlace('yo-ops','open');await E.pulso(['yo','ops','agente'],'#16a36a',600);if(vivo(t))rotular({...L5,ops:['Operaciones','el riesgo ya se atiende'],agente:['Agente','tú lo aprobaste']})}
+ else if(n===6){E.activos(null);sinEnlaces();rotular({});E.reparto({...CERO,kai:CAP},1700)}}
+
+/* ---------- colores de la página: claro en la historia, azul de la marca en «Pruébalo» ---------- */
+const PAL=[['--bgc','#F3F5FA','#0A3CFF',0],['--hl','#D5DBE8','#3A63FF',0],['--rail','#C9D2E6','#4E74FF',0],['--fg','#0B1230','#F4F6FB',1],['--fg2','#4A5570','#C9D7FF',1],['--ac','#0A3CFF','#CFE0FF',1],['--edge','#0A3CFF','#FFFFFF',1],
+ ['--b1bg','#0A3CFF','#FFFFFF',1],['--b1fg','#FFFFFF','#0A3CFF',1],['--ka1','#0A3CFF','#FFFFFF',1],['--ka2','#0646FF','#FFFFFF',1],['--ka3','#0030C8','#FFFFFF',1],['--kb1','#00A2FF','#FFFFFF',1],['--kb2','#0A55FF','#FFFFFF',1],['--kb3','#0A3CFF','#FFFFFF',1]]
+ .map(([n,a,b,t])=>[n,[1,3,5].map(i=>parseInt(a.substr(i,2),16)),[1,3,5].map(i=>parseInt(b.substr(i,2),16)),t]);
+let dkP=-1;function pintar(d){if(Math.abs(d-dkP)<.004)return;dkP=d;const st=document.documentElement.style,dt=sm((d-.3)/.4);
+ for(const[n,a,b,t]of PAL){const k=t?dt:d,c=a.map((v,i)=>Math.round(v+(b[i]-v)*k));st.setProperty(n,`rgb(${c})`);if(n==='--bgc')st.setProperty('--scrim',c.join(','))}}
+
+/* ---------- «Pruébalo»: preguntar, escuchar y ver al copiloto contestar ---------- */
+const VOCES={"fuente":"voz/fuente.mp3","esencial":"voz/esencial.mp3","persona":"voz/persona.mp3"},VZ='speechSynthesis' in window;
+const PR={fuente:{c:'',k:'Kai · tu copiloto',t:'Se recibe, se marca «sin ticket» y el cliente tiene 2 días para mandarlo. Si pasan, decide la responsable de Operaciones.',f:['Fuente','Reglas de devoluciones · punto 4.1'],g:'Responde con la fuente. Si algo no está escrito, no lo inventa: se lo pregunta a quien sabe.'},
+ esencial:{c:'es',k:'Kai · lo esencial de Finanzas',v:'Sí se puede',t:'este trimestre. Falta que Finanzas lo confirme; ya se lo pedí.',f:['Sin enseñar','cifras, presupuestos ni documentos de Finanzas'],g:'Lo esencial: la respuesta que necesitas, sin lo que no te toca ver.'},
+ persona:{c:'pe',k:'Cerebro de la responsable de Finanzas · no es ella',t:'Los clientes nuevos empiezan con 30 días de crédito. Después de 6 meses pueden pedir 60.',f:['Fuente','lo que ella escribió y aprobó'],g:'Si tu caso es distinto, le pasa tu pregunta a ella: le llega solo tu pregunta y esta respuesta.'}};
+/* color del copiloto según quién contesta: Kai, lo esencial (dorado, el interior se vela) u otra persona (violeta) */
+const TINTE={esencial:[[1,.82,.45],[.95,.7,.3],1],persona:[[.82,.74,1],[.66,.56,1],0]};
+/* la envolvente de cada audio (su volumen cada 1/30 s) se calcula aquí mismo al descargarlo: el copiloto late con la voz real */
+const ENV={},URLS={};let preparado=false;
+async function preparar(id){if(ENV[id]!==undefined||!VOCES[id])return;ENV[id]=null;try{const r=await fetch(VOCES[id]);if(!r.ok)return;const bl=await r.blob();URLS[id]=URL.createObjectURL(bl);
+ const AC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!AC)return;const ab=await bl.arrayBuffer(),cx=new AC(1,2,44100);
+ const buf=await new Promise((ok,no)=>{const p=cx.decodeAudioData(ab,ok,no);if(p&&p.then)p.then(ok,no)});
+ const x=buf.getChannelData(0),hop=Math.round(buf.sampleRate/30),n=Math.floor(x.length/hop),e=new Float32Array(n);let t0=-1,t1=0;
+ for(let i=0;i<n;i++){let s=0;for(let j=i*hop;j<(i+1)*hop;j++)s+=x[j]*x[j];const v=cl((10*Math.log10(s/hop+1e-12)+48)/38);e[i]=v;if(v>.25){if(t0<0)t0=i/30;t1=(i+1)/30}}
+ ENV[id]={e,t0:Math.max(0,t0),t1:t1||buf.duration,d:buf.duration}}catch(err){}}
+function nivelDe(id,t,d){const v=ENV[id];if(v){const x=t*30,i=Math.floor(x);if(i<0||i>=v.e.length-1)return 0;return v.e[i]+(v.e[i+1]-v.e[i])*(x-i)}
+ return t>.12&&t<d-.2?.45+.55*Math.abs(Math.sin(t*9.1)*Math.sin(t*5.7+1)):0}
+let cur=null,shown='fuente',au=null,vt0=0,virt=false,voz=true;
+function palabras(d){const tx=(d.v?d.v+' ':'')+d.t;let c=0,h='';const vs=d.v?d.v.split(' ').length:0;
+ tx.split(' ').forEach((w,i)=>{c+=w.length+1;h+=(i===0&&vs?'<span class="ver">':'')+`<span class="w" data-c="${c}" data-l="${w.length+1}">${w} </span>`+(vs&&i===vs-1?'</span>':'')});return h}
+function mostrar(id,lee){const d=PR[id];shown=id;$('pr').className='pr-r'+(d.c?' '+d.c:'');$('prk').textContent=d.k;const t=$('prt');t.innerHTML=palabras(d);t.classList.toggle('lee',!!lee);
+ $('prf').innerHTML=`<span>${d.f[0]}</span>${d.f[1]}`;$('prg').textContent=d.g;document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===id))}
+function detener(){if(au){au.onended=au.onerror=null;au.pause();au=null}if(VZ)speechSynthesis.cancel();document.querySelectorAll('[data-q]').forEach(b=>b.style.removeProperty('--p'));
+ if(cur){$('prt').classList.remove('lee')}cur=null;virt=false}
+function terminar(){if(!cur)return;$('prt').classList.remove('lee');const b=document.querySelector(`[data-q="${cur}"]`);if(b)b.style.removeProperty('--p');if(au){au.onended=au.onerror=null;au=null}cur=null;virt=false}
+function preguntar(id){const ya=cur===id;detener();if(ya)return;mostrar(id,true);cur=id;
+ const sinAudio=()=>{if(cur!==id)return;au=null;virt=true;vt0=performance.now();
+  if(voz&&VZ){const d=PR[id],u=new SpeechSynthesisUtterance((d.v?d.v+', ':'')+d.t),vs=speechSynthesis.getVoices(),v=vs.find(z=>/^es-MX/i.test(z.lang))||vs.find(z=>/^es/i.test(z.lang));if(v){u.voice=v;u.lang=v.lang}else u.lang='es-MX';speechSynthesis.speak(u)}};
+ const src=URLS[id]||VOCES[id];if(!src)return sinAudio();
+ const x=new Audio(src);x.muted=!voz;au=x;x.onended=()=>{if(au===x)terminar()};x.onerror=()=>{if(au===x)sinAudio()};
+ const pr=x.play();if(pr)pr.catch(()=>{if(au===x)sinAudio()})}
+mostrar('fuente',false);
+
+/* ---------- pausa, voz y diagnóstico (#diag al final del enlace) ---------- */
+let paused=RM;
+function setPausa(v){paused=v;document.querySelectorAll('[data-pausa]').forEach(b=>{b.setAttribute('aria-pressed',v);b.setAttribute('aria-label',v?'Reanudar animación':'Pausar animación');const s=b.querySelector('span');if(s)s.textContent=v?'Reanudar animación':'Pausar animación';
+ b.querySelector('svg').innerHTML=v?'<path d="M3 1.5v11l9-5.5z" fill="currentColor"/>':'<rect x="2" y="1" width="3.4" height="12" rx="1" fill="currentColor"/><rect x="8.6" y="1" width="3.4" height="12" rx="1" fill="currentColor"/>'})}
+let DG=false,fr=0,dgT=0;function verDiag(){DG=location.hash==='#diag';$('diag').hidden=!DG}addEventListener('hashchange',verDiag);
+document.addEventListener('click',e=>{const T=e.target;
+ const ir=T.closest('[data-ir]');if(ir){e.preventDefault();return irA(ir.dataset.ir)}
+ const q=T.closest('[data-q]');if(q)return preguntar(q.dataset.q);
+ if(T.closest('[data-pausa]'))return setPausa(!paused);
+ if(T.closest('#voz')){voz=!voz;const b=$('voz');b.setAttribute('aria-pressed',voz);b.querySelector('span').textContent=voz?'Con voz':'Sin voz';b.querySelector('.ond').style.display=voz?'':'none';if(au)au.muted=!voz;if(!voz&&VZ)speechSynthesis.cancel()}});
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')E.puntero(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1))},{passive:true});
+if(RM)setPausa(true);
+
+/* ---------- cada cuadro: dónde va cada cerebro, en qué paso estamos, el color del fondo y la voz ---------- */
+const S={p1:0,dk:0,al:1,lay:0};let T=0,last=0,primero=true,fts=[],baja=0;
+function maqueta(){const r=$('sc').getBoundingClientRect(),s=Math.min(r.width/(2*SPAN.x),r.height/(2*SPAN.y)),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ for(const id in NODOS){const n=NODOS[id],f=FOCO[id]||n,L=S.lay,px=f.p[0]+(n.p[0]-f.p[0])*L,py=f.p[1]+(n.p[1]-f.p[1])*L,x=cx+px*s,y=cy-py*s,rr=(f.r+(n.r-f.r)*L)*s*1.1;E.nodo(id,x,y,rr);M[id]={x,y,r:rr}}
+ const kh=Math.min(r.height*.66,r.width/AR*.66),o=M.ops,bw=o.r*3,p=S.p1,kx=cx+(o.x-cx)*p,ky=cy+(o.y-cy)*p,alto=kh+(bw-kh)*p;
+ E.k(kx,ky,alto,p);M.k={x:kx,y:ky,r:alto*.4,alto};
+ const q=$('pr-cer').getBoundingClientRect(),qx=q.left+q.width/2,qy=q.top+q.height/2;E.nodo('kai',qx,qy,Math.min(q.width,q.height)*.42);
+ const e=S.dk;E.polvo(cx+(qx-cx)*e,cy+(qy-cy)*e,Math.min(r.width,r.height)*.72)}
+function etiquetas(){const vis=paso>=1&&paso<=5&&S.al>.5;for(const id in lb){const d=lb[id],p=M[id];if(!vis||!LB[id]||!p){d.style.opacity=0;continue}
+ const y=id==='k'?p.y+p.alto*.44+10:p.y+p.r*1.3+6;d.style.opacity=1;d.style.transform=`translate(${p.x.toFixed(1)}px,${y.toFixed(1)}px) translateX(-50%)`}}
+function pasoActual(){const mid=innerHeight/2;let n=paso;for(const el of document.querySelectorAll('[data-paso]')){const r=el.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){n=+el.dataset.paso;break}}return n}
+function cuadro(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;if(!paused)T+=dt;fr++;
+ const h=innerHeight-60,y=scrollY,pr=$('prueba').getBoundingClientRect(),a=primero?1:1-Math.exp(-dt*7);
+ const ent=sm((innerHeight-pr.top)/(innerHeight*.75)),sal=sm((innerHeight*.5-pr.bottom)/(innerHeight*.45));
+ const m={p1:sm((y-.12*h)/(.7*h)),dk:ent*(1-sal),al:1-sal};for(const k in m)S[k]+=(m[k]-S[k])*a;primero=false;
+ const n=pasoActual();if(n!==paso)entrar(n);S.lay+=((paso>=3?1:0)-S.lay)*(a===1?1:1-Math.exp(-dt*2.2));
+ if(!preparado&&(y>2.5*h||now>5000)){preparado=true;if(location.protocol!=='file:')for(const id in VOCES)preparar(id)}
+ /* voz: nivel, escucha y avance del texto */
+ let lv=0,li=0;
+ if(cur){const d=ENV[cur]||{t0:.08,t1:0,d:0},dur=d.d||(au&&au.duration)||6,t=virt?(performance.now()-vt0)/1000:(au?au.currentTime:0),t0=d.t0||.08,t1=d.t1||dur-.2;
+  lv=nivelDe(cur,t,dur);li=t<t0+.05?1:0;if(virt&&t>dur+.3)terminar();
+  const ws=$('prt').querySelectorAll('.w'),tot=ws.length?+ws[ws.length-1].dataset.c:1,f=cl((t-t0)/Math.max(.5,t1-t0));
+  ws.forEach(w=>w.classList.toggle('on',+w.dataset.c-(+w.dataset.l)<=f*tot+1));
+  const b=document.querySelector(`[data-q="${cur}"]`);if(b)b.style.setProperty('--p',(cl(t/dur)*100).toFixed(1)+'%')}
+ S.lv=(S.lv||0)+(lv-(S.lv||0))*(1-Math.exp(-dt*14));S.li=(S.li||0)+(li-(S.li||0))*(1-Math.exp(-dt*(li?9:4)));
+ const tn=TINTE[shown];E.voz({nivel:S.lv,escucha:S.li,tinte:tn&&tn[0],tinte2:tn&&tn[1],velo:tn&&tn[2]});
+ E.fondo(S.dk);E.alfa(S.al);pintar(S.dk);maqueta();etiquetas();E.cuadro(T,dt);
+ if(E.ok&&baja<2&&now>6000){fts.push(dt);if(fts.length>=90){const mm=fts.reduce((p,c)=>p+c)/fts.length;fts=[];if(mm>.024){baja++;E.dibujadas=Math.round(E.N*(baja>1?.45:.65))}}}
+ if(DG&&now-dgT>500){$('diag').textContent=`WebGL ${E.ok?'sí':'no'} · ${E.dibujadas}/${E.N} partículas · ${Math.round(fr*1000/Math.max(1,now-dgT))} fps · audios ${Object.keys(URLS).length}/${Object.keys(VOCES).length} · paso ${paso}`;fr=0;dgT=now}
+ requestAnimationFrame(cuadro)}
+verDiag();ruta(0);requestAnimationFrame(cuadro);
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rise').forEach(el=>ro.observe(el));
+}
+</script>
+</body></html>
